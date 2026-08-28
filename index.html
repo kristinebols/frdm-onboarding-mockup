@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRDM | Get Started — Trust Your Supply Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#1a1a1a;
+    --bg-dark-2:#232323;
+    --cream:#f2efe6;
+    --cream-2:#e9e5d8;
+    --lime:#e6f76a;
+    --lime-dim:#c9de52;
+    --ink:#181818;
+    --ink-soft:#4a4a47;
+    --paper:#faf8f2;
+    --blue-deep:#122145;
+    --blue-mid:#2e59a8;
+    --blue-light:#6fa8dc;
+    --teal:#3c8f88;
+    --line:#dcd7c8;
+    --white:#ffffff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{text-decoration:none;color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-lime{background:var(--lime);color:var(--ink);}
+  .btn-lime:hover{background:var(--lime-dim); box-shadow:0 8px 24px rgba(230,247,106,.25);}
+  .btn-outline-dark{border-color:rgba(255,255,255,.35);color:var(--white);}
+  .btn-outline-dark:hover{border-color:#fff; background:rgba(255,255,255,.08);}
+  .btn-outline-ink{border-color:rgba(24,24,24,.25);color:var(--ink);}
+  .btn-outline-ink:hover{border-color:var(--ink); background:rgba(24,24,24,.04);}
+  .btn-white{background:var(--white);color:var(--blue-deep);}
+  .btn-white:hover{box-shadow:0 8px 24px rgba(0,0,0,.18);}
+  .btn-sm{padding:10px 18px;font-size:13.5px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(26,26,26,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo-text{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--white);
+    letter-spacing:0.01em;
+  }
+  .logo-sub{
+    font-size:11px;color:#9a9a94;font-weight:500;margin-left:6px;
+    border-left:1px solid #454540;padding-left:10px;
+  }
+  nav.links{
+    display:flex;align-items:center;gap:30px;
+  }
+  nav.links a.navlink{
+    font-size:14.5px;color:#cfcfc8;font-weight:500;
+    transition:color .15s ease;
+  }
+  nav.links a.navlink:hover{color:var(--lime);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .nav-signin{font-size:14.5px;color:#cfcfc8;font-weight:500;}
+  .nav-signin:hover{color:#fff;}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    background:radial-gradient(120% 140% at 15% 0%, #23283a 0%, #1a1a1a 55%);
+    color:var(--white);
+    padding:96px 32px 0;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+  }
+  .hero-eyebrow{color:var(--lime);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,247,106,.5);}70%{box-shadow:0 0 0 8px rgba(230,247,106,0);}100%{box-shadow:0 0 0 0 rgba(230,247,106,0);}}
+  h1.hero-title{
+    font-size:56px;
+    font-weight:700;
+    color:var(--white);
+    margin-bottom:22px;
+  }
+  h1.hero-title .accent{color:var(--lime);}
+  .hero-sub{
+    font-size:17.5px;
+    line-height:1.6;
+    color:#c7c7c0;
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
+  .hero-microcopy{font-size:13px;color:#8f8f88;}
+  .hero-visual{
+    position:relative;
+    height:440px;
+  }
+  .hero-stats-bar{
+    max-width:1180px;margin:56px auto 0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .hero-stat{
+    padding:26px 20px;
+    text-align:center;
+    border-right:1px solid rgba(255,255,255,.1);
+  }
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--lime);}
+  .hero-stat .lbl{font-size:12.5px;color:#a8a89f;margin-top:4px;letter-spacing:0.01em;}
+
+  /* Trust strip */
+  .trust-strip{
+    background:var(--bg-dark-2);
+    padding:22px 32px 34px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .trust-strip .wrap{max-width:1180px;}
+  .trust-label{
+    text-align:center;color:#8d8d86;font-size:12px;letter-spacing:0.14em;
+    text-transform:uppercase;margin-bottom:18px;font-weight:600;
+  }
+  .trust-logos{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:34px 46px;
+  }
+  .trust-logos span{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#7d7d76;
+    letter-spacing:0.02em;
+  }
+
+  /* PROBLEM section */
+  .section-cream{background:var(--cream);padding:110px 32px;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head .eyebrow{color:var(--teal);margin-bottom:14px;display:block;}
+  .section-head h2{font-size:38px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+  .section-head h2 .hl{color:var(--teal);}
+  .section-head p{font-size:16.5px;color:var(--ink-soft);line-height:1.6;}
+
+  .problem-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+  }
+  .problem-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 24px;
+  }
+  .problem-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;font-weight:700;color:#b7b09a;
+    margin-bottom:18px;
+  }
+  .problem-card h3{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--ink);}
+  .problem-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+
+  /* SOLUTION / modules */
+  .section-white{background:var(--paper);padding:110px 32px;}
+  .modules-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .module-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 30px;
+    background:var(--cream);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .module-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,20,10,.08);}
+  .module-icon{
+    width:52px;height:52px;border-radius:14px;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .module-icon svg{width:26px;height:26px;stroke:var(--lime);}
+  .module-card h3{font-size:21px;font-weight:700;margin-bottom:12px;}
+  .module-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:18px;}
+  .module-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .module-tags span{
+    font-size:12px;font-weight:600;color:var(--ink);
+    background:rgba(24,24,24,.06);
+    padding:5px 11px;border-radius:999px;
+  }
+
+  /* ONBOARDING STEPS */
+  .section-dark{background:var(--bg-dark);color:var(--white);padding:110px 32px;}
+  .steps-wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;}
+  .steps-list{display:flex;flex-direction:column;gap:0;}
+  .step-item{
+    display:flex;gap:22px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .step-item:first-child{padding-top:0;}
+  .step-num{
+    font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;
+    color:var(--ink);background:var(--lime);
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .step-text h4{font-size:18.5px;font-weight:700;margin-bottom:8px;color:#fff;}
+  .step-text p{font-size:14.5px;color:#b8b8b0;line-height:1.6;}
+
+  .mockup-panel{
+    background:linear-gradient(160deg,#232a3f,#171a24);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:22px;
+    height:100%;
+    min-height:420px;
+    position:relative;
+    overflow:hidden;
+  }
+  .mockup-topbar{display:flex;gap:6px;margin-bottom:18px;}
+  .mockup-topbar span{width:10px;height:10px;border-radius:50%;background:#3a3f52;}
+  .network-canvas{width:100%;height:100%;position:relative;}
+
+  /* DEMO VIDEOS */
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .video-card{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--paper);
+    display:block;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .video-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,20,10,.1);}
+  .video-thumb{
+    position:relative;
+    aspect-ratio:16/10;
+    background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid) 60%, var(--blue-light));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .video-thumb .duration{
+    position:absolute;bottom:10px;right:12px;
+    background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:600;
+    padding:3px 8px;border-radius:6px;
+  }
+  .play-btn{
+    width:56px;height:56px;border-radius:50%;
+    background:rgba(255,255,255,.16);
+    border:1.5px solid rgba(255,255,255,.6);
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(4px);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .video-card:hover .play-btn{transform:scale(1.08);background:rgba(255,255,255,.28);}
+  .play-btn svg{width:18px;height:18px;fill:#fff;margin-left:3px;}
+  .video-info{padding:20px 22px 24px;}
+  .video-info h4{font-size:16.5px;font-weight:700;margin-bottom:8px;}
+  .video-info p{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+
+  /* PRICING */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;}
+  .price-card{
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px 30px;
+    background:var(--paper);
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    border-color:var(--ink);
+    background:var(--ink);
+    color:var(--white);
+    position:relative;
+    transform:scale(1.03);
+    box-shadow:0 24px 50px rgba(20,20,10,.16);
+  }
+  .badge-popular{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--lime);color:var(--ink);
+    font-size:11.5px;font-weight:700;letter-spacing:0.04em;
+    padding:5px 14px;border-radius:999px;text-transform:uppercase;
+  }
+  .price-tier-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+  .price-card.featured .price-tier-name{color:var(--lime);}
+  .price-amount{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;}
+  .price-amount .num{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;}
+  .price-amount .per{font-size:14px;color:var(--ink-soft);}
+  .price-card.featured .price-amount .per{color:#c7c7c0;}
+  .price-note{font-size:13px;color:var(--ink-soft);margin-bottom:26px;}
+  .price-card.featured .price-note{color:#a8a89f;}
+  .price-features{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex-grow:1;}
+  .price-features li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start;}
+  .price-features svg{width:17px;height:17px;flex-shrink:0;margin-top:2px;stroke:var(--teal);}
+  .price-card.featured .price-features svg{stroke:var(--lime);}
+  .pricing-footnote{text-align:center;color:var(--ink-soft);font-size:14px;margin-top:38px;}
+
+  /* SLA / trust band */
+  .sla-band{
+    background:linear-gradient(115deg,var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-light) 110%);
+    color:var(--white);
+    padding:80px 32px;
+  }
+  .sla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+  .sla-card{
+    background:rgba(255,255,255,.12);
+    border-radius:16px;
+    padding:26px 18px;
+    text-align:center;
+  }
+  .sla-card .num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;}
+  .sla-card .lbl{font-size:13px;color:#dbe6f7;margin-top:6px;}
+
+  /* Testimonials */
+  .testi-section{background:var(--paper);padding:100px 32px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;display:flex;flex-direction:column;
+  }
+  .testi-quote{font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:22px;font-style:italic;}
+  .testi-name{font-size:14.5px;font-weight:700;}
+  .testi-role{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+
+  /* Case studies */
+  .case-strip{background:var(--ink);color:var(--white);padding:90px 32px;}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .case-card{
+    background:#232323;border-radius:var(--radius);padding:30px 26px;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .case-tag{font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:14px;}
+  .case-stat{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;margin-bottom:10px;}
+  .case-card p{font-size:14px;color:#b8b8b0;line-height:1.6;}
+
+  /* Final CTA */
+  .final-cta{
+    background:var(--cream-2);
+    padding:100px 32px;
+    text-align:center;
+  }
+  .final-cta h2{font-size:38px;font-weight:700;margin-bottom:16px;}
+  .final-cta p{font-size:16.5px;color:var(--ink-soft);max-width:520px;margin:0 auto 32px;line-height:1.6;}
+  .final-cta-ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+  .final-cta .fine{font-size:13px;color:#8c8c84;}
+
+  /* FOOTER */
+  footer{background:var(--bg-dark);color:#a8a89f;padding:64px 32px 30px;}
+  .footer-top{
+    display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;
+    padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand .logo-text{font-size:22px;}
+  .footer-tagline{font-size:14px;color:#8c8c84;margin-top:10px;max-width:260px;line-height:1.55;}
+  .footer-col h5{
+    font-family:'Space Grotesk',sans-serif;color:#fff;font-size:13px;font-weight:700;
+    letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;
+  }
+  .footer-col a{display:block;font-size:14px;color:#a8a89f;margin-bottom:11px;transition:color .15s ease;}
+  .footer-col a:hover{color:var(--lime);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    padding-top:26px;font-size:13px;color:#7c7c74;
+  }
+  .footer-badges{display:flex;gap:10px;flex-wrap:wrap;}
+  .footer-badges span{
+    border:1px solid rgba(255,255,255,.15);padding:5px 11px;border-radius:999px;font-size:11.5px;color:#a8a89f;
+  }
+
+  /* Responsive */
+  @media (max-width:980px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{height:280px;order:-1;}
+    h1.hero-title{font-size:40px;}
+    .hero-stats-bar{grid-template-columns:repeat(2,1fr);}
+    .hero-stat:nth-child(2){border-right:none;}
+    .problem-grid{grid-template-columns:repeat(2,1fr);}
+    .modules-grid{grid-template-columns:1fr;}
+    .steps-wrap{grid-template-columns:1fr;}
+    .video-grid{grid-template-columns:1fr;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .price-card.featured{transform:none;}
+    .sla-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .case-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap,.section-cream,.section-white,.section-dark,.sla-band,.testi-section,.case-strip,.final-cta,footer{padding-left:20px;padding-right:20px;}
+    h1.hero-title{font-size:32px;}
+    .section-head h2{font-size:28px;}
+    .problem-grid{grid-template-columns:1fr;}
+    .sla-grid{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <path d="M4 26V6C4 4.9 4.9 4 6 4H24" stroke="#e6f76a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9 15H21" stroke="#e6f76a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9 22H17" stroke="#e6f76a" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="logo-text">FRDM</span>
+      <span class="logo-sub">by WiseTech Global</span>
+    </a>
+    <nav class="links">
+      <a class="navlink" href="#how-it-works">How It Works</a>
+      <a class="navlink" href="#modules">Platform</a>
+      <a class="navlink" href="#demos">Demos</a>
+      <a class="navlink" href="#pricing">Pricing</a>
+      <a class="navlink" href="#proof">Customers</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin" href="#">Sign In</a>
+      <a class="btn btn-lime btn-sm" href="#pricing">Start Free Trial</a>
+    </div>
+    <button class="burger">&#9776;</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow hero-eyebrow"><span class="dot"></span> SELF-SERVE ONBOARDING · LIVE IN DAYS</div>
+      <h1 class="hero-title">Trust your supply chain, <span class="accent">starting today.</span></h1>
+      <p class="hero-sub">FRDM turns disjointed ERP and supplier data into verified, Nth-tier supply chain intelligence — no supplier outreach, no questionnaires, no consultants. Sign up, upload a supplier list, and see your risk map before your coffee gets cold.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-lime">Start Free Trial →</a>
+        <a href="#demos" class="btn btn-outline-dark">▶ Watch a 3-Min Demo</a>
+      </div>
+      <div class="hero-microcopy">14-day free trial · No credit card required · Suppliers use FRDM free</div>
+    </div>
+    <div class="hero-visual">
+      <div class="mockup-panel">
+        <div class="mockup-topbar"><span></span><span></span><span></span></div>
+        <svg class="network-canvas" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+          <g id="net-lines" stroke="#4a5a86" stroke-width="1" opacity="0.6"></g>
+          <g id="net-nodes"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats-bar">
+    <div class="hero-stat"><div class="num">80%</div><div class="lbl">Lower due-diligence cost</div></div>
+    <div class="hero-stat"><div class="num">Tier 8+</div><div class="lbl">Sub-supplier mapping depth</div></div>
+    <div class="hero-stat"><div class="num">45+</div><div class="lbl">Regulations covered</div></div>
+    <div class="hero-stat"><div class="num">4B+</div><div class="lbl">Trade records searched</div></div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-label">Trusted by global enterprises &amp; governments managing supply chain risk</div>
+    <div class="trust-logos">
+      <span>BOEING</span><span>IBM</span><span>ACCENTURE</span><span>SAP</span>
+      <span>ASTRAZENECA</span><span>OSHKOSH</span><span>GOVERNMENT OF CANADA</span><span>McAFEE</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section-cream" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The obstacle</span>
+      <h2>Supply chain risk is now a <span class="hl">C‑suite priority.</span></h2>
+      <p>Procurement, sourcing, and trade compliance teams keep running into the same four walls.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <h3>Risk hides below Tier 1</h3>
+        <p>New tariff rules require origin-level traceability, but most companies can't see past their direct suppliers.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <h3>Questionnaires don't work</h3>
+        <p>65% of suppliers never respond. Teams spend months chasing data they still can't fully trust.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <h3>Most tools create noise</h3>
+        <p>False positives bury the real risks — forced labor, sanctions, conflict minerals — in alert fatigue.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">04</div>
+        <h3>Teams are stretched thin</h3>
+        <p>Most responsible sourcing teams are understaffed, under-resourced, and asked to do more with less.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES / SOLUTION -->
+<section class="section-white" id="modules">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--teal);">The platform</span>
+      <h2>Map. Score. <span class="hl">Comply.</span></h2>
+      <p>One solution doing the work of an entire team — for less than the cost of one FTE.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 16l8 4 8-4"/><path d="M4 12l8 4 8-4"/></svg></div>
+        <h3>Map to Tier 8+</h3>
+        <p>AI discovers sub-suppliers using 4B+ trade records — with zero outreach to your suppliers required.</p>
+        <div class="module-tags"><span>Nth-tier mapping</span><span>No supplier contact</span></div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Score risk</h3>
+        <p>Human rights, ESG, sanctions, geopolitical, and cyber scoring pulled from 14+ verified data sources.</p>
+        <div class="module-tags"><span>14+ data sources</span><span>Evidence-based</span></div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3v18M18 3v18M6 8l12-3M6 16l12 3"/></svg></div>
+        <h3>Comply with 45+ laws</h3>
+        <p>Pre-built frameworks for UFLPA, CSDDD, LkSG, CBAM, EUDR, PFAS, Modern Slavery Acts, and more.</p>
+        <div class="module-tags"><span>Audit-ready reports</span><span>45+ frameworks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING STEPS -->
+<section class="section-dark" id="how-it-works">
+  <div class="wrap steps-wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--lime);">Self onboarding</span>
+      <h2 style="font-size:36px;color:#fff;margin:14px 0 18px;">Live in three steps. <br>No IT project required.</h2>
+      <p style="font-size:15.5px;color:#b8b8b0;line-height:1.6;margin-bottom:34px;max-width:420px;">Most platforms take a quarter to deploy. FRDM is built for procurement and compliance teams to set up themselves — in an afternoon.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Upload your supplier list</h4>
+            <p>Any format works. FRDM's AI validates, cleanses, and standardizes your data automatically — no prep required.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Get instant risk mapping</h4>
+            <p>FRDM enriches every supplier with trade, geopolitical, ESG, and sanctions data across tiers — without contacting a single supplier.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Act on what matters</h4>
+            <p>Your dashboard surfaces the critical few suppliers driving 80–90% of your risk, with built-in workflows and audit-ready reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-panel" style="min-height:480px;">
+      <div class="mockup-topbar"><span></span><span></span><span></span></div>
+      <svg viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+        <g id="net-lines-2" stroke="#4a5a86" stroke-width="1" opacity="0.6"></g>
+        <g id="net-nodes-2"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO VIDEOS -->
+<section class="section-white" id="demos">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow" style="color:var(--teal);">See it before you sign up</span>
+      <h2>FRDM in action</h2>
+      <p style="margin:0 auto;">Three short walkthroughs, recorded on the real platform — no sales pitch required.</p>
+    </div>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.frdm.ai/demo" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="duration">4:12</span>
+        </div>
+        <div class="video-info">
+          <h4>Platform walkthrough</h4>
+          <p>Tour the dashboard end to end — from supplier upload to your first risk heat map.</p>
+        </div>
+      </a>
+      <a class="video-card" href="https://www.frdm.ai/demo" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="duration">3:45</span>
+        </div>
+        <div class="video-info">
+          <h4>Nth-tier mapping demo</h4>
+          <p>Watch FRDM trace a real supplier network down to Tier 8 — with zero supplier outreach.</p>
+        </div>
+      </a>
+      <a class="video-card" href="https://www.frdm.ai/demo" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="duration">2:58</span>
+        </div>
+        <div class="video-info">
+          <h4>Compliance reporting</h4>
+          <p>Generate an audit-ready UFLPA report in under three minutes, start to finish.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-cream" id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow" style="color:var(--teal);">Pricing</span>
+      <h2>Transparent, supplier-based pricing</h2>
+      <p style="margin:0 auto;">Pay for the size of your supplier network, not seats. Every plan includes a free supplier portal and a 14-day trial.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier-name">Starter</div>
+        <div class="price-amount"><span class="num">$499</span><span class="per">/ month, billed annually</span></div>
+        <div class="price-note">Up to 250 suppliers · Tier 3 mapping</div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Nth-tier mapping to Tier 3</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Sanctions &amp; geopolitical risk scoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> 10 regulatory frameworks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Free supplier portal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Email support</li>
+        </ul>
+        <a href="#" class="btn btn-outline-ink" style="justify-content:center;">Start Free Trial</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="badge-popular">Most Popular</span>
+        <div class="price-tier-name">Growth</div>
+        <div class="price-amount"><span class="num">$1,499</span><span class="per">/ month, billed annually</span></div>
+        <div class="price-note">Up to 1,000 suppliers · Tier 8+ mapping</div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Nth-tier mapping to Tier 8+</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Full risk scoring — 14+ data sources</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> All 45+ regulatory frameworks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Real-time monitoring &amp; alerts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Priority support</li>
+        </ul>
+        <a href="#" class="btn btn-lime" style="justify-content:center;">Start Free Trial</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier-name">Enterprise</div>
+        <div class="price-amount"><span class="num">Custom</span></div>
+        <div class="price-note">Unlimited suppliers · Unlimited tiers</div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Unlimited suppliers &amp; tiers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> API &amp; ERP integrations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Dedicated success manager</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Custom risk models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> SLA, SOC 2 &amp; ISO 27001 docs</li>
+        </ul>
+        <a href="#" class="btn btn-outline-ink" style="justify-content:center;">Talk to Sales</a>
+      </div>
+    </div>
+    <div class="pricing-footnote">All plans include a 14-day free trial, no credit card required. Suppliers always use the FRDM portal for free.</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="proof">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow" style="color:var(--teal);">Trusted by supply chain leaders</span>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="testi-quote">"FRDM gives us next-level supply chain visibility that we simply couldn't build ourselves without massive manual effort."</p>
+        <div class="testi-name">Alec Streeter</div>
+        <div class="testi-role">Director of Global Trade Compliance, Oshkosh Corporation</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"FRDM has become an important part of our ESG development, giving us actionable insight and a real risk management framework."</p>
+        <div class="testi-name">Chris Barbieri</div>
+        <div class="testi-role">Senior Director, Enterprise Procurement, Altasciences</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"FRDM helped us dig deeper into our supply chain and gain real insight as we moved into tiers four, five, and six."</p>
+        <div class="testi-name">Anna Hakobyan</div>
+        <div class="testi-role">Director, Sustainable Procurement &amp; Government Compliance, AstraZeneca</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="case-strip">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:44px;">
+      <span class="eyebrow" style="color:var(--lime);">Proven at scale</span>
+      <h2 style="color:#fff;font-size:32px;">Results our customers can point to</h2>
+    </div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-tag">AstraZeneca</div>
+        <div class="case-stat">94.6%</div>
+        <p>Reduction in due-diligence costs after mapping 149 suppliers to Tier 6 — just 8 entities accounted for 90%+ of human rights warnings.</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Government of Canada</div>
+        <div class="case-stat">150,000+</div>
+        <p>Importers screened for forced labor exposure, mapping Xinjiang connections across Canadian supply chains.</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Coca-Cola Europacific Partners</div>
+        <div class="case-stat">2 nations</div>
+        <p>Multi-category, multi-geography compliance achieved across the UK and Australia Modern Slavery Acts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="wrap" style="max-width:640px;">
+    <h2>Ready to see your supply chain clearly?</h2>
+    <p>Join the companies replacing questionnaires and consultants with continuous, verified supply chain intelligence.</p>
+    <div class="final-cta-ctas">
+      <a href="#pricing" class="btn btn-lime">Start Free Trial →</a>
+      <a href="https://www.frdm.ai/demo" target="_blank" rel="noopener" class="btn btn-outline-ink">Book a Demo</a>
+    </div>
+    <div class="fine">14-day free trial · No credit card required · Cancel anytime</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">FRDM</div>
+        <p class="footer-tagline">Trust your supply chain. AI-powered risk &amp; compliance intelligence for procurement and trade teams.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#modules">Platform</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demos">Demos</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="https://www.frdm.ai/resources" target="_blank" rel="noopener">Resources</a>
+        <a href="https://www.frdm.ai/podcast" target="_blank" rel="noopener">Podcast</a>
+        <a href="https://www.frdm.ai/contact-us" target="_blank" rel="noopener">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Get started</h5>
+        <a href="#pricing">Start Free Trial</a>
+        <a href="https://www.frdm.ai/demo" target="_blank" rel="noopener">Book a Demo</a>
+        <a href="#">Sign In</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 FRDM, a WiseTech Global company. All rights reserved.</div>
+      <div class="footer-badges">
+        <span>Hackett Group 50 to Watch 2025–2026</span>
+        <span>SOC 2</span>
+        <span>ISO 27001</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple animated node network for hero + steps visuals
+  function buildNetwork(linesId, nodesId, w, h, count){
+    const linesG = document.getElementById(linesId);
+    const nodesG = document.getElementById(nodesId);
+    if(!linesG || !nodesG) return;
+    const pts = [];
+    for(let i=0;i<count;i++){
+      pts.push({x: 30+Math.random()*(w-60), y: 30+Math.random()*(h-60)});
+    }
+    // connect each point to its 2 nearest neighbors
+    pts.forEach((p, i) => {
+      const dists = pts.map((q,j)=>({j, d:(i===j)?Infinity:Math.hypot(p.x-q.x,p.y-q.y)}));
+      dists.sort((a,b)=>a.d-b.d);
+      for(let k=0;k<2;k++){
+        const q = pts[dists[k].j];
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1',p.x); line.setAttribute('y1',p.y);
+        line.setAttribute('x2',q.x); line.setAttribute('y2',q.y);
+        linesG.appendChild(line);
+      }
+    });
+    pts.forEach((p,i)=>{
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',p.x); c.setAttribute('cy',p.y);
+      c.setAttribute('r', i % 5 === 0 ? 5 : 3);
+      c.setAttribute('fill', i % 5 === 0 ? '#e6f76a' : '#6fa8dc');
+      c.style.opacity = 0;
+      c.style.transition = 'opacity .6s ease';
+      nodesG.appendChild(c);
+      setTimeout(()=>{ c.style.opacity = 1; }, 200 + i*70);
+    });
+  }
+  buildNetwork('net-lines','net-nodes',380,380,22);
+  buildNetwork('net-lines-2','net-nodes-2',380,420,26);
+</script>
+
+</body>
+</html>
